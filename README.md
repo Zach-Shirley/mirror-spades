@@ -6,7 +6,7 @@ Partnership Spades with one twist: nobody chooses a bid. Every player bids exact
 
 **Status: complete, deployed and playable.** Scripted browser runs and an exploratory AI tester have played it through. It has not been tried on a physical phone.
 
-**Play it:** https://mirror-spades.vercel.app
+**Play it:** https://zach-shirley.github.io/mirror-spades/ (also https://mirror-spades.vercel.app)
 
 | The deal sets the bids | A trick | Hand summary |
 |---|---|---|
@@ -83,7 +83,7 @@ Under Git Bash, prefix the command with `MSYS_NO_PATHCONV=1`.
 
 ### Hosting
 
-A Vercel static site that deploys on every push to `main`. There is no server: everything runs in the browser.
+GitHub Pages, built and deployed by `.github/workflows/pages.yml` on every push to `main` with base path `/mirror-spades/`. The repo is also connected to Vercel (`mirror-spades.vercel.app`, built at the domain root). There is no server: everything runs in the browser.
 
 ## Run locally
 
