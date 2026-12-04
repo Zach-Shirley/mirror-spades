@@ -7,7 +7,7 @@ import { Dialog } from "./ui/panels";
 import { load, save } from "./ui/storage";
 import { Table } from "./ui/Table";
 import { resetTips } from "./ui/coach";
-import { getVolume, isMuted, setMuted, setVolume, sfx } from "./ui/sound";
+import { getVolume, isMuted, onSoundChange, setMuted, setVolume, sfx } from "./ui/sound";
 import { clearSoloGame, savedSoloGame, useLocalGame, type SoloSettings } from "./ui/useLocalGame";
 
 type Screen = { name: "home" } | { name: "solo"; resume: boolean };
@@ -167,6 +167,9 @@ function RulesEditor({ rules, onChange, disabled }: { rules: HouseRules; onChang
         <input type="checkbox" checked={rules.mercy} disabled={disabled} onChange={(e) => onChange({ ...rules, mercy: e.target.checked })} />
         <span>A team at −200 loses</span>
       </label>
+      <p className="muted small rules-note">
+        Nil is automatic: a hand with no spades bids nil (±100). There is no blind nil, because your bid is your spade count and you have to look to count them.
+      </p>
     </div>
   );
 }
@@ -182,6 +185,7 @@ function RulesDialog({ onClose }: { onClose: () => void }) {
         <p><strong>Scoring:</strong> make your contract and score 10 per trick bid, plus 1 per extra trick (a <em>bag</em>). Fall short and lose 10 per trick bid.</p>
         <p><strong>Bags:</strong> every time a team collects 10 bags it loses 100 points. Overbidding sets you; underbidding piles up bags.</p>
         <p><strong>Nil:</strong> with no spades you must take no tricks at all: +100 if you manage it, −100 if you take even one. A nil bidder's tricks never count toward the partner's contract; they count as bags. Your partner can cover you by winning tricks you might take.</p>
+        <p><strong>No nil choice, no blind nil:</strong> nobody chooses to bid nil here; it happens on its own when a hand has no spades, roughly one hand in twenty for some player at the table. Blind nil doesn't exist in Mirror Spades: your bid is your spade count, so you always have to look.</p>
         <p><strong>Winning:</strong> the first team to 500 (or the target you pick) wins; if both pass it, the higher score wins, and a tie plays on. With the mercy rule, a team at −200 loses.</p>
         <p><strong>Tips:</strong> every bid tells you how many spades that player holds, so you always know where the trumps are. Tap a dimmed card to see why it can't be played.</p>
       </div>
@@ -200,6 +204,7 @@ function SoloGame({ settings, resume, onExit }: { settings: SoloSettings; resume
   const r = model.view.rules;
   const rulesText = [
     `game to ${r.targetScore}`,
+    "nil automatic with no spades",
     r.mercy ? "−200 loses" : null
   ].filter(Boolean).join(" · ");
   const closeMenu = () => {
@@ -255,6 +260,8 @@ function SoloGame({ settings, resume, onExit }: { settings: SoloSettings; resume
 
 function VolumeControl() {
   const [vol, setVol] = useState(() => (isMuted() ? 0 : getVolume()));
+  // Follow changes made elsewhere (the top-bar speaker button).
+  useEffect(() => onSoundChange(() => setVol(isMuted() ? 0 : getVolume())), []);
   return (
     <div className="field menu-section">
       <span>Sound volume</span>
