@@ -106,7 +106,7 @@ Automated (`npm test`, 34 tests, Vitest):
 Browser checks:
 
 - `node scripts/e2e.mjs solo <url> desktop|phone [difficulty]` plays a full game to the end by clicking like a player and fails on any console error. At phone size it plays with touch, including one card flicked up with real touch events.
-- __HAIKU__
+- An exploratory AI tester (Claude Haiku) played the live site at desktop and phone size on 2026-12-04. It checked that every forced bid matched the spade count, hand-checked each hand's scoring and the illegal-play hints, and played a full hand by touch. It found no bugs and no console errors. It did not reach a nil hand or the 10-bag penalty; unit tests cover those.
 
 Never tested: a physical phone or tablet, Safari or Firefox, and how the sounds actually sound on different devices.
 
