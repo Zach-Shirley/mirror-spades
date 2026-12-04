@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "mirror-spades-web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 4296 }
+  ]
+}
