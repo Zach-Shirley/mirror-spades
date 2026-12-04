@@ -6,7 +6,7 @@ Partnership Spades with one twist: nobody chooses a bid. Every player bids exact
 
 **Status: complete, deployed and playable.** Scripted browser runs and an exploratory AI tester have played it through. It has not been tried on a physical phone.
 
-**Play it:** __LIVE_URL__
+**Play it:** https://mirror-spades.vercel.app
 
 | The deal sets the bids | A trick | Hand summary |
 |---|---|---|
