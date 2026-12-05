@@ -46,6 +46,8 @@ Tap a dimmed card to see why it can't be played. With a mouse, one click plays a
 
 **First game:** three short tips appear when they help: how the forced bids work, your first card and your first finished hand. Skip them, or bring them back from the menu. The in-game **Menu** has the full rules, the bot level for this game (change it any time; the bots switch from their next move) and a volume slider. **Scores** opens a chart of the running totals for two teams, with the target line, above the hand-by-hand table. Every sound goes through one volume control and a gentle compressor, so stacked sounds never clip; card sounds vary a little each time and come from the side of the table the card was played from.
 
+**Your record:** every finished solo game goes into a record kept on this device. Open it with **Your record** on the home screen. It shows games, wins and win rate at each bot level, your current and best win streak, best final score, best single hand, your team's contracts made, nils. The game-over screen shows your record at that bot level and flags a new best score, best hand or win streak. You can reset the record from the same screen.
+
 ## Bots
 
 - **Easy** takes a trick whenever it can, pays no attention to its partner, and plays a random legal card one time in four.
